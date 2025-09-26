@@ -1,54 +1,137 @@
-# React + TypeScript + Vite
+# React TODO App with TypeScript
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern TODO application built with React, TypeScript, and Vite, featuring a reducer pattern for state management.
 
-Currently, two official plugins are available:
+![Demo of the TODO App](./assets/demo.gif)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Project Structure
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+```
+src/
+├── index.css        # Global styles
+├── main.tsx        # Entry point
+├── 05-useReducer/  # Main TODO app implementation
+│   ├── TaskApp.tsx          # Main component
+│   └── reducer/
+│       └── tasksReducer.ts  # State management reducer
+├── components/     # Reusable UI components
+│   └── ui/
+│       ├── button.tsx
+│       ├── card.tsx
+│       ├── checkbox.tsx
+│       └── input.tsx
+├── hooks/         # Custom hooks
+│   └── useCounter.tsx
+└── lib/          # Utility functions
+    └── utils.ts
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Tech Stack
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- React
+- TypeScript
+- Vite
+- ESLint
+- Modern UI Components
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
+## Features
+
+- Add, edit, and delete tasks
+- Mark tasks as completed
+- Type-safe implementation with TypeScript
+- Modern UI components
+- State management using reducer pattern
+
+## Reducer Implementation
+
+The application uses a TypeScript-based reducer pattern for state management. The reducer is implemented in `tasksReducer.ts` and includes the following key features:
+
+### State Structure
+
+```typescript
+interface Todo {
+  id: number;
+  text: string;
+  completed: boolean;
+}
+
+interface TaskState {
+  todos: Todo[];
+  length: number;
+  completed: number;
+  pending: number;
+}
 ```
+
+### Actions
+
+The reducer handles three main actions:
+```typescript
+type TaskAction =
+  | { type: 'ADD_TODO'; payload: string }
+  | { type: 'TOGGLE_TODO'; payload: number }
+  | { type: 'DELETE_TODO'; payload: number }
+```
+
+### Data Validation
+
+The application uses Zod for runtime type validation, ensuring data integrity especially when working with localStorage:
+
+```typescript
+const TodoSchema = z.object({
+  id: z.number(),
+  text: z.string(),
+  completed: z.boolean()
+});
+```
+
+### Key Features
+
+1. **Immutable State Updates**: The reducer always returns a new state object
+2. **Type Safety**: Full TypeScript implementation
+3. **Data Validation**: Zod schema validation for localStorage
+4. **Automatic Counters**: Tracks total, completed, and pending tasks
+
+## Development Setup
+
+## Installation and Setup
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd react-TODOS-ts-2025
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Start the development server:
+```bash
+npm run dev
+```
+
+4. Open your browser and navigate to `http://localhost:5173`
+
+## Building for Production
+
+To create a production build:
+
+```bash
+npm run build
+```
+
+The build artifacts will be stored in the `dist/` directory.
+
+## Contributing
+
+1. Fork the repository
+2. Create your feature branch: `git checkout -b feature/AmazingFeature`
+3. Commit your changes: `git commit -m 'Add some AmazingFeature'`
+4. Push to the branch: `git push origin feature/AmazingFeature`
+5. Open a Pull Request
+
+## License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
